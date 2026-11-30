@@ -205,7 +205,14 @@ tablist.addEventListener('keydown', event => {
   event.preventDefault();
   selectTab(tabs[destinations[event.key]], true);
 });
+function selectServiceFromHash() {
+  const panelId = location.hash.slice(1);
+  const tab = tabs.find(item => item.getAttribute('aria-controls') === panelId);
+  if (tab) selectTab(tab);
+}
 selectTab(tabs[0]);
+selectServiceFromHash();
+window.addEventListener('hashchange', selectServiceFromHash);
 tablist.hidden = false;
 
 const brandText = document.querySelector('.hero-brand-text');
