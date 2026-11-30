@@ -130,3 +130,21 @@
 .tile-name { display: flex; align-items: start; justify-content: space-between; gap: 6px; }
 .favorite { min-width: 36px; min-height: 36px; border: 0; background: transparent; color: #272727; font-size: 1.25rem; }
 .favorite[aria-pressed="true"] { color: #8d1831; }
+.campaign-page-fragrance .campaign-hero { position: relative; isolation: isolate; overflow: hidden; color: white; grid-template-columns: 1fr; }
+.campaign-page-fragrance .campaign-image { position: absolute; inset: 0; z-index: -2; max-height: none; aspect-ratio: auto; }
+.campaign-page-fragrance .campaign-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #000a, transparent 75%); }
+.campaign-page-fragrance .campaign-hero .store-button,
+.campaign-page-beauty-club .campaign-hero .store-button { color: #111; background: white; border-color: white; }
+.campaign-page-beauty-club .campaign-hero .copy { background: black; color: white; align-self: stretch; align-content: center; }
+.campaign-page-skincare .campaign-hero, .campaign-page-skincare .campaign-image { background: #f5f5f5; }
+.editorial-pair, .skincare-selection { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 6vw, 120px); }
+.skincare-selection { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.editorial-pair .story-image, .skincare-selection .story-image { display: block; aspect-ratio: 2.2; margin-bottom: 12px; }
+.editorial-pair a, .skincare-selection > a { text-decoration: none; }
+.editorial-pair h3, .skincare-selection h3 { margin-bottom: .5rem; }
+@media (max-width: 700px) {
+  .editorial-pair, .skincare-selection { grid-template-columns: minmax(0, 1fr); }
+  .campaign-page-fragrance .campaign-hero::before { background: linear-gradient(90deg, #000b, #0002); }
+  .campaign-page-fragrance .campaign-image img { object-position: 55% center; }
+  .campaign-page-skincare .campaign-image:empty { display: none; }
+}

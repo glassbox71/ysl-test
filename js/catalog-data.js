@@ -603,7 +603,8 @@ export const catalog = {
       "hero": "service-engraving.png",
       "storyImage": "libre-campaign.jpg",
       "story": "THE ART OF GIFTING",
-      "storyCopy": "선물하는 순간까지, 당신의 취향을 담아보세요. YSL 뷰티의 특별한 기프트 서비스를 만나보세요."
+      "storyCopy": "선물하는 순간까지, 당신의 취향을 담아보세요. YSL 뷰티의 특별한 기프트 서비스를 만나보세요.",
+      "storyCta": "기프트 서비스 살펴보기"
     },
     {
       "id": "fragrance",
@@ -611,14 +612,14 @@ export const catalog = {
       "heading": "FREEDOM|IS AN ATTITUDE",
       "eyebrow": "FRAGRANCE",
       "description": "피부로 느끼는 자유, 리브르 컬렉션",
-      "cta": "리브르 컬렉션 살펴보기",
+      "cta": "컬렉션 살펴보기",
       "tabs": [
-        "향수 전체",
+        "전체 향수",
         "리브르",
-        "여성향수",
-        "남성향수"
+        "여성 향수",
+        "남성 향수"
       ],
-      "title": "Libre Collection",
+      "title": "The Libre collection",
       "items": [
         "150-175",
         "150-350",
@@ -628,7 +629,9 @@ export const catalog = {
       "hero": "libre-campaign.jpg",
       "storyImage": "category-fragrance-wide.jpg",
       "story": "YOUR SIGNATURE SCENT",
-      "storyCopy": "당신을 오래 기억하게 하는 하나의 향. 리브르 컬렉션에서 나만의 시그니처를 찾아보세요."
+      "storyCopy": "당신을 오래 기억하게 하는 하나의 향. 리브르 컬렉션에서 나만의 시그니처를 찾아보세요.",
+      "lead": "당신만의 자유를 표현하는 리브르의 다양한 무드",
+      "storyCta": "메이크업도 만나보기"
     },
     {
       "id": "makeup",
@@ -636,24 +639,26 @@ export const catalog = {
       "heading": "DEFINE YOUR LOOK.|REDEFINE YOURSELF.",
       "eyebrow": "MAKE UP",
       "description": "당신의 룩을 완성하는 순간, 새로운 나를 마주하세요",
-      "cta": "메이크업 전체 보기",
+      "cta": "메이크업 살펴보기",
       "tabs": [
-        "전체 상품",
-        "페이스",
-        "립",
-        "아이"
+        "전체 메이크업",
+        "FACE",
+        "LIP",
+        "EYE"
       ],
-      "title": "Makeup Favorites",
+      "title": "Makeup essentials",
       "items": [
         "108-1148",
         "108-1202",
         "108-1256",
         "108-1310"
       ],
-      "hero": "look-3.jpg",
+      "hero": "look-2.jpg",
       "storyImage": "category-makeup.jpg",
       "story": "COUTURE ON YOUR SKIN",
-      "storyCopy": "섬세한 디테일로 완성하는 나만의 표현. YSL 뷰티의 메이크업 세계를 만나보세요."
+      "storyCopy": "섬세한 디테일로 완성하는 나만의 표현. YSL 뷰티의 메이크업 세계를 만나보세요.",
+      "lead": "페이스부터 립까지, 나의 룩을 완성하는 뷰티 에센셜",
+      "storyCta": "뷰티 서비스 살펴보기"
     },
     {
       "id": "skincare",
@@ -663,19 +668,22 @@ export const catalog = {
       "description": "피부부터 시작하는 나만의 뷰티 루틴",
       "cta": "스킨케어 살펴보기",
       "tabs": [
-        "스킨케어",
-        "탑 시크릿",
-        "퓨어 샷"
+        "스킨케어 셀렉션",
+        "메이크업 프렙",
+        "뷰티 루틴",
+        "뷰티 인스피레이션"
       ],
-      "title": "Skincare Selection",
+      "title": "Skincare essentials",
       "items": [
         "108-1418",
         "pure-shots"
       ],
-      "hero": "category-skincare-wide.jpg",
-      "storyImage": "look-5.jpg",
+      "hero": null,
+      "storyImage": "look-3.jpg",
       "story": "PREP. CREATE. EXPRESS.",
-      "storyCopy": "스킨케어로 시작해 메이크업으로 이어지는 루틴. 나를 표현하는 뷰티의 순간을 만나보세요."
+      "storyCopy": "스킨케어로 시작해 메이크업으로 이어지는 루틴. 나를 표현하는 뷰티의 순간을 만나보세요.",
+      "lead": "피부를 위한 케어부터 메이크업을 준비하는 순간까지",
+      "storyCta": "메이크업 만나보기"
     },
     {
       "id": "beauty-club",
@@ -683,19 +691,21 @@ export const catalog = {
       "heading": "BEAUTY,|ON YOUR TERMS.",
       "eyebrow": "YSL BEAUTY CLUB",
       "description": "당신만의 취향, 더욱 특별한 YSL 뷰티 경험",
-      "cta": "YSL 뷰티 클럽 가입하기",
+      "cta": "뷰티 서비스 둘러보기",
       "tabs": [
-        "뷰티 클럽",
-        "회원가입",
-        "나의 계정",
-        "익스클루시브 서비스"
+        "클럽 소개",
+        "익스클루시브 서비스",
+        "뷰티 인스피레이션",
+        "나의 뷰티 기록"
       ],
-      "title": "Exclusive Services",
+      "title": "Make it personal",
       "items": [],
-      "hero": "look-8.jpg",
-      "storyImage": "look-3.jpg",
+      "hero": "look-1.jpg",
+      "storyImage": "look-2.jpg",
       "story": "YOUR NEXT INSPIRATION",
-      "storyCopy": "YSL이 담아낸 순간과 스타일. 당신의 취향을 발견하는 새로운 영감을 만나보세요."
+      "storyCopy": "YSL이 담아낸 순간과 스타일. 당신의 취향을 발견하는 새로운 영감을 만나보세요.",
+      "lead": "나만의 디테일로 완성하는 YSL 뷰티의 특별한 서비스",
+      "storyCta": "메이크업 룩 살펴보기"
     }
   ],
   "stores": [

@@ -54,17 +54,29 @@ function choose(ids) { return ids.map(id => products.get(id)).filter(Boolean); }
 function campaign(page) {
   dark();
   title(page.label);
-  const primary = { makeup: href('catalog'), 'beauty-club': href('register') };
+  const primary = { makeup: href('catalog') };
+  const storyLink = ['fragrance', 'skincare', 'beauty-club'].includes(page.id) ? href('makeup') : 'index.html#services';
+  const club = page.id === 'beauty-club';
+  const care = page.id === 'skincare';
   const tabLinks = {
     promotion: ['#selection', '#selection', '#editorial', 'index.html#services'],
     fragrance: ['#selection', '#selection', '#selection', '#editorial'],
     makeup: [href('catalog'), href('catalog', { category: 'face' }), href('catalog', { category: 'lip' }), href('eye')],
-    skincare: ['#selection', href('product', { id: '108-1418' }), href('product', { id: 'pure-shots' })],
-    'beauty-club': ['#selection', href('register'), href('account'), 'index.html#services'],
+    skincare: ['#selection', href('product', { id: '108-1418' }), '#editorial', 'index.html#lookbook'],
+    'beauty-club': ['#selection', 'index.html#services', '#editorial', href('account')],
   };
-  const selection = page.id === 'beauty-club'
-    ? `<div class="story-grid"><span class="story-image">${image('service-wrapping.png', '스페셜 포장')}</span><div><h3>THE ART OF GIFTING</h3><p>특별한 순간을 더욱 아름답게 완성하는 스페셜 포장</p><a class="store-button" href="index.html#services">서비스 살펴보기</a></div></div>`
+  const selection = club
+    ? `<div class="editorial-pair">
+        <a href="index.html#services"><span class="story-image">${image('service-engraving.png', '각인 립스틱')}</span><h3>CUSTOMIZE YOUR GIFT</h3><p>나만의 이니셜로 완성하는 립스틱 각인 서비스</p></a>
+        <a href="index.html#service-wrapping"><span class="story-image">${image('category-fragrance-wide.jpg', '리브르 향수')}</span><h3>THE ART OF GIFTING</h3><p>특별한 순간을 더욱 아름답게 완성하는 스페셜 포장</p></a>
+      </div>`
+    : care ? `<div class="skincare-selection">${tile(products.get('108-1418'))}<a href="${href('product',{id:'pure-shots'})}"><span class="story-image">${image('category-skincare-wide.jpg','퓨어 샷')}</span><h3>PURE SHOTS</h3><p>당신의 일상에 더하는 스킨케어의 순간</p></a></div>`
     : grid(choose(page.items));
+  const support = club
+    ? [[href('account'),'MY ACCOUNT','나의 계정과 주문 내역 확인'],['index.html#services','BEAUTY SERVICES','각인·선물 포장·가상 메이크업'],[href('delivery'),'CUSTOMER CARE','서비스에 대해 궁금한 점을 확인하세요']]
+    : care ? [[href('skincare'),'CARE','나의 피부를 위한 스킨케어'],[href('product',{id:'108-1418'}),'PREP','메이크업 전, 피부를 준비하는 시간'],[href('makeup'),'EXPRESS','나만의 컬러로 완성하는 메이크업']]
+    : [['index.html#services','EXCLUSIVE SERVICES','립스틱 각인과 스페셜 포장'],['index.html#lookbook','BEAUTY INSPIRATION','나의 취향을 발견하는 뷰티 스토리'],[href('delivery'),'CUSTOMER CARE','배송·반품·교환 및 고객 문의']];
+  main.classList.add('campaign-page', 'campaign-page-' + page.id);
   main.innerHTML = `${crumb(page.label)}<section class="campaign-hero">
     <div class="copy"><p lang="en">${page.eyebrow}</p><h1 lang="en">${page.heading.split('|').map(escape).join('<br>')}</h1>
     <p>${escape(page.description)}</p><a class="store-button" href="${primary[page.id] || '#selection'}">${escape(page.cta)}</a></div>
@@ -72,8 +84,8 @@ function campaign(page) {
     <nav class="store-bound store-tabs" aria-label="${page.label} 카테고리">${page.tabs.map((label, index) => `<a href="${tabLinks[page.id][index]}"${index === 0 ? ' aria-current="true"' : ''}>${escape(label)}</a>`).join('')}</nav>
     <section class="store-bound store-pad" id="selection"><header class="catalog-heading"><h2 lang="en">${page.title}</h2>${page.lead ? `<p>${escape(page.lead)}</p>` : ''}</header>${selection}</section>
     <section class="store-story store-pad" id="editorial"><div class="store-bound story-grid"><div class="story-image">${image(page.storyImage, page.label)}</div><div><small>YSL BEAUTY STORIES</small>
-    <h2 lang="en">${page.story}</h2><p>${escape(page.storyCopy)}</p><a class="store-button" href="${page.id === 'fragrance' ? '#selection' : 'index.html#lookbook'}">살펴보기</a></div></div></section>
-    <section class="store-bound store-support store-pad" aria-label="고객 서비스"><a href="index.html#services"><strong>EXCLUSIVE SERVICES</strong><span>립스틱 각인과 스페셜 포장</span></a><a href="index.html#lookbook"><strong>BEAUTY INSPIRATION</strong><span>나의 취향을 발견하는 뷰티 스토리</span></a><a href="${href('delivery')}"><strong>CUSTOMER CARE</strong><span>배송·반품·교환 및 고객 문의</span></a></section>`;
+    <h2 lang="en">${page.story}</h2><p>${escape(page.storyCopy)}</p><a class="store-button" href="${storyLink}">${escape(page.storyCta)}</a></div></div></section>
+    <section class="store-bound store-support store-pad" aria-label="카테고리 관련 안내">${support.map(([link,label,description]) => `<a href="${link}"><strong>${label}</strong><span>${description}</span></a>`).join('')}</section>`;
 }
 
 function listing() {
