@@ -146,6 +146,70 @@
   <link rel="stylesheet" href="vendor/swiper/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Homepage layout for the 1920px prototype and narrower screens. */
+    .hero > .media img { object-position: center; }
+    .best { background: radial-gradient(circle at center, #f9f8f6 0 47%, white 47.1%); }
+    .best-card h3, .best-card p { visibility: hidden; }
+    .best-card.is-featured h3, .best-card.is-featured p,
+    html:not(.js) .best-card h3, html:not(.js) .best-card p { visibility: visible; }
+    .best-pagination { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
+    .best-pagination button {
+      display: grid; place-items: center; min-width: 34px; min-height: 44px;
+      padding: 0; border: 0; background: transparent;
+    }
+    .best-pagination button::before {
+      content: ""; width: 9px; height: 9px; border-radius: 999px; background: #8a8179;
+    }
+    .best-pagination [aria-current="true"]::before { width: 24px; background: #1d1d1d; }
+    .best .rail-controls { margin-top: 8px; }
+    .look-grid {
+      grid-auto-flow: column; grid-auto-columns: clamp(235px, 27.24vw, 523px);
+      grid-template-columns: none; overflow-x: auto; overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge-gutter);
+      margin-inline: 0; padding: 4px var(--edge-gutter) 12px;
+    }
+    .look-grid > li { min-width: 0; scroll-snap-align: start; }
+    .look-grid figure { position: relative; }
+    .look-grid figcaption {
+      position: absolute; inset: auto 0 0; padding: 34px 12px 12px;
+      border-radius: 0 0 var(--radius) var(--radius); color: white;
+      background: linear-gradient(transparent, rgb(0 0 0 / 78%));
+      opacity: 0; transition: opacity 180ms ease;
+    }
+    .look-grid figcaption span { color: inherit; }
+    .look-grid figure:hover figcaption, .look-grid:focus-visible figcaption { opacity: 1; }
+    @media (min-width: 1051px) {
+      .site-header.over-hero .header-inner { margin-inline: max(4vw, (100vw - 1620px) / 2); gap: 12px; }
+      .site-header.over-hero :is(.wordmark, .main-nav, .header-tools) {
+        border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px;
+        background: rgb(23 16 13 / 35%);
+      }
+      .site-header.over-hero .wordmark { display: grid; place-items: center; width: 54px; height: 54px; }
+      .site-header.over-hero .main-nav { gap: clamp(8px, 1.7vw, 34px); padding-inline: 18px; }
+      .site-header.over-hero .header-tools { padding-inline: 12px; }
+      .hero { min-height: clamp(530px, 50.73vw, 974px); }
+      .category { min-height: min(40.625vw, 780px); }
+      .collection { min-height: min(26.04vw, 500px); display: grid; align-items: center; }
+      .collection-inner { width: 100%; }
+      .best { min-height: min(46.875vw, 900px); }
+      .services { min-height: min(41.67vw, 800px); }
+    }
+    @media (max-width: 700px) {
+      .hero { min-height: clamp(430px, 75svh, 620px); }
+      .campaign { align-items: flex-end; min-height: clamp(420px, 112vw, 550px); padding-bottom: 28px; }
+      .campaign > .media img { object-position: 57% center; }
+      .campaign::after { background: linear-gradient(transparent 28%, rgb(0 0 0 / 87%)); }
+      .campaign-copy { max-width: 35rem; }
+      .look-grid { grid-auto-columns: min(78vw, 330px); }
+    }
+    @media (hover: none) {
+      .look-grid figcaption { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .look-grid figcaption { transition: none; }
+    }
+  </style>
   <script src="js/assets.js" defer></script>
   <script src="vendor/swiper/swiper-bundle.min.js" defer></script>
   <script src="vendor/gsap/gsap.min.js" defer></script>
@@ -293,6 +357,7 @@
             <button type="button" aria-controls="best-rail" aria-label="베스트 상품 이전">‹</button>
             <button type="button" aria-controls="best-rail" aria-label="베스트 상품 다음">›</button>
           </div>
+      <div class="best-pagination" aria-label="베스트 상품 선택" hidden></div>
     </section>
 
     <section class="section services" id="services" data-search-target aria-labelledby="services-title">
@@ -327,7 +392,7 @@
         <h2 id="lookbook-title" lang="en">Look Book</h2>
         <p>YSL이 담아낸 순간과 스타일, 당신의 영감이 되는 페이지.</p>
       </div>
-      <ul class="look-grid" aria-label="룩북 목록">
+      <ul class="look-grid" aria-label="룩북 목록" tabindex="0">
         <li><figure><span class="media" aria-hidden="true"><img src="assets/look-1.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>립 메이크업</strong><span>더 볼드 립스틱 #10</span></figcaption></figure></li>
         <li><figure><span class="media" aria-hidden="true"><img src="assets/look-2.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>로즈 메이크업</strong><span>꾸뛰르 팔레트 #14 · 워터스테인 #602</span></figcaption></figure></li>
         <li><figure><span class="media" aria-hidden="true"><img src="assets/look-3.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>쿠션 메이크업</strong><span>메쉬 핑크 쿠션 · 루쥬 쀠르 꾸뛰르 #P3 · 꾸뛰르 미니 클러치 #500</span></figcaption></figure></li>
@@ -335,7 +400,7 @@
         <li><figure><span class="media" aria-hidden="true"><img src="assets/look-5.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>골드 메이크업</strong><span>뚜쉬 에끌라 글로우</span></figcaption></figure></li>
         <li><figure><span class="media" aria-hidden="true"><img src="assets/look-6.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>와이 향수 룩</strong><span>와이 르 퍼퓸</span></figcaption></figure></li>
         <li><figure><span class="media" aria-hidden="true"><img src="assets/look-7.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>꾸뛰르 메이크업</strong><span>꾸뛰르 미니 클러치 #200 · 엉크르 드 뽀 쿠션 · 루쥬 쀠르 꾸뛰르 #R7</span></figcaption></figure></li>
-        <li><figure><span class="media" aria-hidden="true"><img src="assets/look-8.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>룩북 이미지 8</strong></figcaption></figure></li>
+        <li><figure><span class="media" aria-hidden="true"><img src="assets/look-8.jpg" alt="" loading="lazy" decoding="async"></span><figcaption><strong>입생로랑 뷰티 룩</strong></figcaption></figure></li>
       </ul>
     </section>
   </main>
@@ -410,5 +475,50 @@
     <p id="search-status" role="status"></p>
     <ul id="search-results"></ul>
   </dialog>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rail = document.getElementById('best-rail');
+      const pagination = document.querySelector('.best-pagination');
+      const swiper = rail.closest('.swiper')?.swiper;
+      if (!swiper) {
+        for (const card of rail.children) card.classList.add('is-featured');
+        return;
+      }
+
+      const heading = card => card.querySelector('h3').textContent;
+      const cards = Array.from(rail.children).sort(
+        (first, second) => Number(first.dataset.swiperSlideIndex) - Number(second.dataset.swiperSlideIndex)
+      );
+      const phone = window.matchMedia('(max-width: 540px)');
+      const dots = cards.map((card, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', heading(card));
+        dot.setAttribute('aria-controls', rail.id);
+        dot.addEventListener('click', () => {
+          swiper.autoplay?.stop();
+          const previous = phone.matches ? 0 : 1;
+          swiper.slideToLoop((index - previous + cards.length) % cards.length);
+        });
+        pagination.append(dot);
+        return dot;
+      });
+
+      function updateFeatured() {
+        const next = phone.matches ? 0 : 1;
+        const featured = (swiper.realIndex + next) % cards.length;
+        cards.forEach((card, index) => {
+          card.classList.toggle('is-featured', featured === index);
+          dots[index].setAttribute('aria-current', String(featured === index));
+        });
+      }
+
+      swiper.on('realIndexChange', updateFeatured);
+      phone.addEventListener('change', updateFeatured);
+      if (phone.matches) swiper.slideToLoop(1, 0);
+      updateFeatured();
+      pagination.hidden = false;
+    });
+  </script>
 </body>
 </html>
